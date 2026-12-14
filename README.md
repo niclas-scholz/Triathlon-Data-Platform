@@ -112,8 +112,6 @@ All commands accept `--help` for details, e.g. `uv run tdp dashboard --port 8051
 
 ## Dashboard
 
-![Dashboard preview](docs/images/dashboard.png)
-
 Global filters: **year**, **race type** (`IM` by default), **age group**, **gender**, **country**
 and **source**.
 
