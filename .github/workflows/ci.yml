@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository without Git LFS objects
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Set up Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Set up ChromeDriver
+        uses: nanasess/setup-chromedriver@v2
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Ruff
+        run: uv run ruff check .
+
+      - name: Tests
+        run: uv run pytest -q
+
+      - name: Build package
+        run: uv build
+
+      - name: Smoke test built wheel
+        run: |
+          uv venv /tmp/tdp-wheel-venv
+          uv pip install --python /tmp/tdp-wheel-venv/bin/python dist/*.whl
+          /tmp/tdp-wheel-venv/bin/tdp run --fixture --input "$PWD/tests/fixtures/synthetic_results.csv" --output-dir /tmp/tdp-wheel-data
+          /tmp/tdp-wheel-venv/bin/tdp export-site --gold-db /tmp/tdp-wheel-data/gold/fixture/triathlon.duckdb --output /tmp/tdp-wheel-site
+          test -s /tmp/tdp-wheel-site/index.html
+          /tmp/tdp-wheel-venv/bin/python -c "from triathlon_data_platform.config import ASSETS_DIR; assert ASSETS_DIR.is_dir()"

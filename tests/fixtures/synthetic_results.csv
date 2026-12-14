@@ -1,0 +1,11 @@
+bib,country,country_iso2,age_group,event_name,event_id,swim_sec,t1_sec,bike_sec,t2_sec,run_sec,overall_sec,finish_status,rank_overall,rank_gender,rank_group,swim_rank,bike_rank,run_rank,awa_points,swim_distance_km,bike_distance_km,run_distance_km,total_distance_km,race_type,race_year,source
+1,Germany,DE,MPRO,2024 IRONMAN Fixture,aaa-111,3600,300,18000,240,10800,32940,FIN,10,8,5,9,7,6,5000,3.8,180,42.2,226,im,2024,official
+1,Germany,DE,MPRO,2024 IRONMAN Fixture,aaa-111,3600,300,18000,240,10800,32940,FIN,10,8,5,9,7,6,5000,3.8,180,42.2,226,im,2024,official
+2,Germany,DE,FPRO,2024 IRONMAN Fixture,aaa-111,3700,310,18200,250,11000,33460,FIN,11,9,4,11,8,7,4900,3.8,180,42.2,226,im,2024,official
+2,Germany,DE,FPRO,2024 IRONMAN Fixture,aaa-111,3700,310,18200,250,11000,33460,FIN,11,9,4,12,8,7,4900,3.8,180,42.2,226,im,2024,official
+10,United States,,M45-49,2023 IRONMAN 70.3 Fixture,100,,,,,,,DNF,,,,,,,,,,,,him,2023,coachcox
+11,United States,,F40-44,2023 IRONMAN 70.3 Fixture,101,0,0,0,0,0,0,DNS,99999,,,,,,,,,,,him,2023,coachcox
+265,,,,,,,,,,,,,,,,,,,,,,,,im,2003,official
+20,United States,US,F25-29,2022 IRONMAN Fixture,bbb-222,3600,300,18000,240,10800,32941,FIN,1,1,1,1,1,1,,,,,,im,2022,official
+30,Spain,ES,M50-54,2026 IRONMAN 70.3 Fixture,ccc-333,1500,180,7200,150,5400,14430,FIN,2,2,1,,,,,,,,,him,2026,official
+31,UK,,M55-59,2026 IRONMAN 70.3 Fixture,ccc-333,,,,,,,DQ,,,,,,,,,,,,him,2026,official

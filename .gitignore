@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local editor and agent files
+.idea/
+.opencode/
+.playwright-mcp/
+
+# Generated medallion layers and reports
+data/bronze/
+data/silver/
+data/gold/
+data/quality/
+site/
