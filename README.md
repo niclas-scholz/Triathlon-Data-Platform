@@ -23,7 +23,6 @@ components are used.
 - [Data model](#data-model)
 - [Data quality](#data-quality)
 - [Tests and CI](#tests-and-ci)
-- [Git LFS](#git-lfs)
 - [GitHub Pages](#github-pages)
 - [Documentation](#documentation)
 - [Known limitations](#known-limitations)
@@ -40,14 +39,14 @@ components are used.
 | MD5 | `e72f60e8412dc2dc85b81200ea338bd4` |
 | Licence | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-The raw CSV is stored with Git LFS. See [Git LFS](#git-lfs) and the
+The raw CSV is downloaded separately before the first pipeline run. See the
 [privacy notes](docs/privacy.md).
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    A[Git LFS CSV] --> B[Python ingestion]
+    A[Raw CSV] --> B[Python ingestion]
     B --> C[Bronze Parquet + manifest]
     C --> D[Polars Silver transformation]
     D --> E[Silver Parquet + quality report]
@@ -175,25 +174,10 @@ The test suite covers:
 - Dash tabs, global filters and browser console errors;
 - static site export and number formatting.
 
-GitHub Actions checks out the repository **without LFS objects** and runs the suite against
+GitHub Actions checks out the repository **without the raw CSV** and runs the suite against
 `tests/fixtures/synthetic_results.csv`. CI also builds the wheel, installs it into a clean venv
 and runs the fixture pipeline and static export from that install. CI never downloads the
 626 MB CSV.
-
-## Git LFS
-
-The raw CSV exceeds GitHub's regular 100 MiB file limit and is stored through Git LFS.
-
-```bash
-git lfs install
-git lfs track "data/raw/*.csv"
-git lfs ls-files
-```
-
-Set the GitHub account's **Git LFS budget to `$0`** under
-**Settings → Billing and licensing → Budgets and alerts**. A `$0` budget prevents overage
-charges; usage beyond the included quota is blocked until the next billing cycle. Generated
-Bronze, Silver, Gold and quality directories are ignored by Git.
 
 ## GitHub Pages
 
@@ -206,7 +190,7 @@ The [Pages workflow](.github/workflows/pages.yml) builds the full Gold layer on 
 **Settings → Pages → Source: GitHub Actions** once. The report is then available at
 <https://niclas-scholz.github.io/Triathlon-Data-Platform/>.
 
-This workflow downloads the 626 MB Git LFS CSV on `main` builds. The test CI still uses only
+This workflow downloads the 626 MB raw CSV on `main` builds. The test CI still uses only
 the synthetic fixture.
 
 ## Documentation
@@ -222,7 +206,6 @@ the synthetic fixture.
   - [002 Batch medallion architecture](docs/adr/002-batch-medallion.md)
   - [003 Result grain and deduplication](docs/adr/003-result-grain-and-deduplication.md)
   - [004 No athlete dimension](docs/adr/004-no-athlete-dimension.md)
-  - [005 Git LFS](docs/adr/005-git-lfs.md)
 
 ## Known limitations
 
